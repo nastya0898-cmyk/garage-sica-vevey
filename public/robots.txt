@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://garage-sica-vevey.ch/sitemap.xml
+
+# Disallow admin and private paths
+Disallow: /admin/
+Disallow: /api/

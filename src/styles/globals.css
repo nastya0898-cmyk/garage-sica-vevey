@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #000000;
+    --color-secondary: #0a0a0a;
+    --color-surface: #111111;
+    --color-accent: #DC2626;
+    --color-orange: #f2b417;
+    --color-foreground: #FFFFFF;
+    --color-muted: #9CA3AF;
+    --color-border: #1f2937;
+    --header-height: 80px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #000000;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: #FFFFFF;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background: none;
+  }
+
+  input, textarea, select {
+    outline: none;
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 md:px-8 lg:px-12;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+
+  .section-title {
+    @apply font-display text-5xl md:text-6xl lg:text-7xl font-bold text-white;
+  }
+
+  .section-subtitle {
+    @apply text-gray-400 text-lg md:text-xl font-body font-light leading-relaxed;
+  }
+
+  .eyebrow {
+    @apply text-accent text-sm font-body font-semibold tracking-widest uppercase;
+  }
+
+  /* Primary button — red fill */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-3 px-8 py-4 bg-accent text-white font-body font-semibold text-sm tracking-wider uppercase transition-all duration-300 hover:bg-accent-dark hover:shadow-glow-red-sm active:scale-95;
+  }
+
+  /* Outline button — white border on dark bg */
+  .btn-outline {
+    @apply inline-flex items-center gap-3 px-8 py-4 border border-white/30 text-white font-body font-semibold text-sm tracking-wider uppercase transition-all duration-300 hover:bg-white hover:text-gray-900 active:scale-95;
+  }
+
+  /* Outline on dark background (hero, CTA) */
+  .btn-outline-light {
+    @apply inline-flex items-center gap-3 px-8 py-4 border border-white/40 text-white font-body font-semibold text-sm tracking-wider uppercase transition-all duration-300 hover:bg-white hover:text-gray-900 active:scale-95;
+  }
+
+  .card-light {
+    @apply bg-gray-900 border border-gray-800 shadow-card rounded-none;
+  }
+
+  .divider-accent {
+    @apply w-16 h-0.5 bg-accent;
+  }
+}
+
+@layer utilities {
+  /* Text on dark backgrounds */
+  .text-on-dark {
+    color: #FFFFFF;
+  }
+
+  .text-gradient-dark {
+    background: linear-gradient(135deg, #FFFFFF 0%, #D1D5DB 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-red {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 50%, #991B1B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass for header on dark sections */
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Glass for scrolled header — dark on black site */
+  .glass-white {
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Subtle grid pattern for dark sections */
+  .grid-lines {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Grid for dark sections (hero) */
+  .grid-lines-dark {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300 ease-premium hover:-translate-y-1;
+  }
+
+  .card-shadow {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.3);
+  }
+
+  .card-shadow-hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 12px 40px rgba(0,0,0,0.4);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DC2626;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #EF4444;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(220, 38, 38, 0.25);
+  color: #FFFFFF;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
