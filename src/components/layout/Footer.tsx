@@ -160,7 +160,15 @@ export default function Footer() {
             </Link>
             <span className="text-gray-700">|</span>
             <span className="text-gray-500 text-xs font-body">
-              Conçu avec ♥ en Suisse
+              Site créé par{' '}
+              <a
+                href="https://boldlinesmm.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:text-white transition-colors duration-200"
+              >
+                Boldline
+              </a>
             </span>
           </div>
         </div>
