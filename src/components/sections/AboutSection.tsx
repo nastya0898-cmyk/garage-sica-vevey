@@ -15,7 +15,7 @@ const highlights = [
 ]
 
 const milestones = [
-  { year: '2005', label: 'Fondation à Vevey' },
+  { year: '1987', label: 'Fondation à Vevey' },
   { year: '2012', label: 'Agrandissement atelier' },
   { year: '2018', label: 'Certification multi-marques' },
   { year: '2025', label: '5000+ clients fidèles' },
@@ -37,13 +37,13 @@ export default function AboutSection() {
               <span className="eyebrow">Notre histoire</span>
               <h2 className="section-title mt-4 mb-6">
                 Votre garage de<br />
-                <span className="text-accent">confiance</span> depuis 2005
+                <span className="text-accent">confiance</span> depuis 1987
               </h2>
               <p className="text-gray-300 font-body leading-relaxed mb-5">
-                Fondé par Alessandro Sica au cœur de Vevey, notre garage est né d'une conviction simple : chaque véhicule mérite le meilleur soin, et chaque client mérite la totale transparence.
+                Fondé par Onofrio Sica au cœur de Vevey, notre garage est né d'une conviction simple : chaque véhicule mérite le meilleur soin, et chaque client mérite la totale transparence.
               </p>
               <p className="text-gray-400 font-body leading-relaxed mb-8">
-                Avec plus de 20 ans d'expérience et une équipe de 15 techniciens certifiés, nous offrons un service automobile premium alliant précision technique et passion pour l'automobile suisse.
+                Avec plus de 38 ans d'expérience et une équipe de 15 techniciens certifiés, nous offrons un service automobile premium alliant précision technique et passion pour l'automobile suisse.
               </p>
             </ScrollReveal>
 
@@ -81,7 +81,7 @@ export default function AboutSection() {
           <div className="space-y-6">
             <ScrollReveal variant="slide-left" className="grid grid-cols-2 gap-4">
               {[
-                { value: 20, suffix: '+', label: "Années d'expérience" },
+                { value: 38, suffix: '+', label: "Années d'expérience" },
                 { value: 5000, suffix: '+', label: 'Véhicules entretenus' },
                 { value: 98, suffix: '%', label: 'Clients satisfaits' },
                 { value: 15, suffix: '+', label: 'Experts certifiés' },

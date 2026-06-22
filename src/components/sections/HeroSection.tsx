@@ -83,7 +83,7 @@ export default function HeroSection() {
           className="flex items-center gap-3 mb-8"
         >
           <div className="w-8 h-px bg-accent" />
-          <span className="eyebrow text-white/80 tracking-widest">Vevey, Suisse — Depuis 2005</span>
+          <span className="eyebrow text-white/80 tracking-widest">Vevey, Suisse — Depuis 1987</span>
           <div className="w-8 h-px bg-accent" />
         </motion.div>
 
@@ -172,7 +172,7 @@ export default function HeroSection() {
         <div className="container-custom">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
             {[
-              { value: '20+', label: "Ans d'expérience" },
+              { value: '38+', label: "Ans d'expérience" },
               { value: '5000+', label: 'Véhicules' },
               { value: '98%', label: 'Satisfaction' },
               { value: '15+', label: 'Experts' },

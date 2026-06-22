@@ -9,7 +9,7 @@ export interface Stat {
 export const stats: Stat[] = [
   {
     id: '1',
-    value: 20,
+    value: 38,
     suffix: '+',
     label: 'Années d\'expérience',
     description: 'Au service des automobilistes vaudois',

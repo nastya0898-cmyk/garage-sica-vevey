@@ -9,7 +9,7 @@ import { MapPin, Award, Heart } from 'lucide-react'
 
 const values = [
   { icon: Award, title: 'Excellence', description: 'Nous ne nous satisfaisons que du meilleur. Chaque intervention est réalisée avec le plus grand soin.' },
-  { icon: Heart, title: 'Passion', description: 'L\'automobile est notre passion depuis plus de 20 ans. Cette passion se reflète dans chaque travail réalisé.' },
+  { icon: Heart, title: 'Passion', description: 'L\'automobile est notre passion depuis plus de 38 ans. Cette passion se reflète dans chaque travail réalisé.' },
   { icon: MapPin, title: 'Ancrage Local', description: 'Fiers de servir la région de Vevey, nous sommes un acteur économique local engagé dans notre communauté.' },
 ]
 
@@ -34,7 +34,7 @@ export default function AboutPage() {
               </ScrollReveal>
               <ScrollReveal variant="slide-up" delay={0.2}>
                 <p className="section-subtitle mb-5">
-                  Fondé en 2005 par Alessandro Sica, notre garage est né d'une passion profonde pour l'automobile.
+                  Fondé en 1987 par Onofrio Sica, notre garage est né d'une passion profonde pour l'automobile.
                 </p>
                 <p className="text-gray-400 font-body leading-relaxed">
                   Chaque véhicule qui nous est confié reçoit la même attention minutieuse, qu'il s'agisse d'une simple vidange ou d'une réfection moteur complète.
@@ -62,12 +62,12 @@ export default function AboutPage() {
             <ScrollReveal variant="slide-up" className="text-center mb-16">
               <span className="eyebrow">Notre parcours</span>
               <h2 className="section-title mt-4">
-                20 ans de <span className="text-accent">confiance</span>
+                38 ans de <span className="text-accent">confiance</span>
               </h2>
             </ScrollReveal>
             <div className="space-y-10">
               {[
-                { year: '2005', title: 'Fondation', desc: 'Alessandro Sica ouvre le Garage Sica avec 2 mécaniciens et une vision claire : offrir un service honnête et de qualité.' },
+                { year: '1987', title: 'Fondation', desc: 'Onofrio Sica ouvre le Garage Sica avec une vision claire : offrir un service honnête et de qualité.' },
                 { year: '2010', title: 'Expansion', desc: 'Agrandissement de l\'atelier et recrutement de 5 nouveaux techniciens spécialisés.' },
                 { year: '2015', title: 'Modernisation', desc: 'Investissement dans les dernières technologies de diagnostic pour rester à la pointe de l\'innovation.' },
                 { year: '2020', title: 'Excellence reconnue', desc: 'Obtention de certifications professionnelles et reconnaissance comme référence automobile dans la région.' },

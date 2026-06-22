@@ -38,7 +38,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-gray-400 text-sm font-body leading-relaxed mb-6">
-              Votre expert automobile de confiance à Vevey depuis plus de 20 ans.
+              Votre expert automobile de confiance à Vevey depuis plus de 38 ans.
               Qualité, transparence et passion pour l'automobile.
             </p>
             <div className="flex items-center gap-2">
