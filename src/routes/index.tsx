@@ -1,14 +1,16 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { lazy } from 'react'
 import PageLayout from '@/components/layout/PageLayout'
-import HomePage from '@/pages/HomePage'
-import ServicesPage from '@/pages/ServicesPage'
-import DiagnosticsPage from '@/pages/DiagnosticsPage'
-import MaintenancePage from '@/pages/MaintenancePage'
-import TireServicePage from '@/pages/TireServicePage'
-import AboutPage from '@/pages/AboutPage'
-import ContactPage from '@/pages/ContactPage'
-import LegalNoticePage from '@/pages/LegalNoticePage'
-import NotFoundPage from '@/pages/NotFoundPage'
+
+const HomePage = lazy(() => import('@/pages/HomePage'))
+const ServicesPage = lazy(() => import('@/pages/ServicesPage'))
+const DiagnosticsPage = lazy(() => import('@/pages/DiagnosticsPage'))
+const MaintenancePage = lazy(() => import('@/pages/MaintenancePage'))
+const TireServicePage = lazy(() => import('@/pages/TireServicePage'))
+const AboutPage = lazy(() => import('@/pages/AboutPage'))
+const ContactPage = lazy(() => import('@/pages/ContactPage'))
+const LegalNoticePage = lazy(() => import('@/pages/LegalNoticePage'))
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 export const router = createBrowserRouter([
   {

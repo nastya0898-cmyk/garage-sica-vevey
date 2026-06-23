@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ChevronDown, Phone, Calendar, ArrowRight } from 'lucide-react'
@@ -12,6 +12,7 @@ export default function HeroSection() {
   const scrollIndicatorRef = useRef<HTMLDivElement>(null)
   const redLineRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [isMobile] = useState(() => window.innerWidth < 768)
 
   useEffect(() => {
     if (scrollIndicatorRef.current) {
@@ -30,10 +31,17 @@ export default function HeroSection() {
         { scaleX: 1, duration: 1.2, delay: 1.5, ease: 'power3.out', transformOrigin: 'left' }
       )
     }
-    /* Ensure video plays on mobile */
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {})
-    }
+
+    const video = videoRef.current
+    if (!video) return
+
+    const tryPlay = () => video.play().catch(() => {})
+    tryPlay()
+
+    // Fallback: play on first user interaction (iOS Low Power Mode)
+    const onTouch = () => { tryPlay(); document.removeEventListener('touchstart', onTouch) }
+    document.addEventListener('touchstart', onTouch, { once: true })
+    return () => document.removeEventListener('touchstart', onTouch)
   }, [])
 
   return (
@@ -47,9 +55,9 @@ export default function HeroSection() {
           muted
           playsInline
           loop
-          preload="auto"
+          preload="metadata"
           className="absolute inset-0 w-full h-full object-cover scale-105"
-          style={{ willChange: 'transform' }}
+          style={{ transform: 'translateZ(0)' }}
         >
           <source src={HERO_VIDEO} type="video/mp4" />
         </video>
@@ -59,15 +67,17 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/10" />
       </div>
 
-      {/* Particles on top of overlay */}
-      <div className="absolute inset-0 opacity-60 pointer-events-none">
-        <ParticleCanvas
-          count={55}
-          speed={0.2}
-          color="rgba(255, 255, 255, {alpha})"
-          connectionColor="rgba(220, 38, 38, {alpha})"
-        />
-      </div>
+      {/* Particles — desktop only (on mobile they appear as distracting spots) */}
+      {!isMobile && (
+        <div className="absolute inset-0 opacity-60 pointer-events-none">
+          <ParticleCanvas
+            count={55}
+            speed={0.2}
+            color="rgba(255, 255, 255, {alpha})"
+            connectionColor="rgba(220, 38, 38, {alpha})"
+          />
+        </div>
+      )}
 
       {/* Dark grid lines */}
       <div className="absolute inset-0 grid-lines-dark opacity-30 pointer-events-none" />

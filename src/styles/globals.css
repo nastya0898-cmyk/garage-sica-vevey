@@ -176,6 +176,17 @@
   }
 }
 
+/* Hide iOS native video play-button overlay (appears when autoplay is blocked) */
+video::-webkit-media-controls,
+video::-webkit-media-controls-panel,
+video::-webkit-media-controls-play-button,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 3px;

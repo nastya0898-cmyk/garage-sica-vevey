@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, Suspense } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Header from './Header'
@@ -26,7 +26,9 @@ export default function PageLayout() {
             transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="flex-1"
           >
-            <Outlet />
+            <Suspense fallback={<div className="min-h-screen bg-black" />}>
+              <Outlet />
+            </Suspense>
           </motion.main>
         </AnimatePresence>
         <Footer />
